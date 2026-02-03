@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<style>
+:root{
+    --pink:#ff69b4;
+    --baby-pink:#ffd6e8;
+    --lavender:#e6d9ff;
+    --rose:#e91e63;
+    --white:rgba(255,255,255,.88);
+}
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Comic Neue', cursive;
+    background:
+        radial-gradient(circle at top,#fff 0%,transparent 35%),
+        linear-gradient(135deg,#ffd6e8,#f8c0e8,#e6d9ff);
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* floating hearts */
+.bg-heart{
+    position:absolute;
+    font-size:1.8rem;
+    opacity:.6;
+    animation:floatUp 8s linear infinite;
+    pointer-events:none;
+}
+@keyframes floatUp{
+    from{transform:translateY(110vh) rotate(0deg)}
+    to{transform:translateY(-10vh) rotate(360deg)}
+}
+
+/* sparkles */
+.sparkle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    opacity:.8;
+    animation:twinkle 2s infinite ease-in-out;
+}
+@keyframes twinkle{
+    50%{opacity:.2; transform:scale(.5)}
+}
+
+/* main card */
+.container{
+    background:var(--white);
+    backdrop-filter:blur(12px);
+    border-radius:30px;
+    padding:28px;
+    width:380px;
+    max-width:90%;
+    text-align:center;
+    box-shadow:
+        0 20px 40px rgba(255,105,180,.25),
+        inset 0 0 20px rgba(255,255,255,.5);
+    animation:softFloat 4s ease-in-out infinite;
+}
+@keyframes softFloat{
+    50%{transform:translateY(-8px)}
+}
+
+h1{
+    color:var(--rose);
+    font-size:1.4rem;
+}
+
+.gif{
+    width:190px;
+    margin:15px 0;
+}
+
+.buttons{
+    margin-top:18px;
+    position:relative;
+    height:60px;
+}
+
+button{
+    padding:12px 24px;
+    font-size:1.1rem;
+    border:none;
+    border-radius:999px;
+    cursor:pointer;
+    transition:.3s ease;
+}
+
+/* YES */
+#yes{
+    background:linear-gradient(135deg,#ff69b4,#ff9fd3);
+    color:white;
+    box-shadow:0 0 20px rgba(255,105,180,.6);
+    animation:heartbeat 1.6s infinite;
+}
+@keyframes heartbeat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.08)}
+}
+
+/* NO */
+#no{
+    background:#fff0f6;
+    color:var(--rose);
+    border:2px solid var(--rose);
+    position:absolute;
+    right:0;
+}
+
+.final{display:none}
+
+.final p{
+    color:var(--rose);
+    font-size:1.05rem;
+    line-height:1.5;
+}
+
+.screenshot-btn{
+    margin-top:15px;
+    background:linear-gradient(135deg,#ff69b4,#ff9fd3);
+    color:white;
+}
+
+/* music button */
+#musicToggle{
+    position:fixed;
+    top:15px;
+    right:15px;
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    border:none;
+    font-size:1.3rem;
+    background:rgba(255,255,255,.85);
+    cursor:pointer;
+    box-shadow:0 0 15px rgba(255,105,180,.5);
+}
+
+@media(max-width:600px){
+    .buttons{height:auto}
+    #no{position:relative;margin-top:10px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7a4e90f7c6.mp3" type="audio/mpeg">
+</audio>
+<button id="musicToggle">🎵</button>
+
+<script>
+/* background decor */
+for(let i=0;i<20;i++){
+    const h=document.createElement("div");
+    h.className="bg-heart";
+    h.textContent=Math.random()>.5?"💖":"🎀";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=6+Math.random()*6+"s";
+    document.body.appendChild(h);
+}
+for(let i=0;i<30;i++){
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    s.style.animationDelay=Math.random()*2+"s";
+    document.body.appendChild(s);
+}
+</script>
+
+<!-- PROPOSAL -->
+<div class="container" id="proposal">
+    <img src="https://media.giphy.com/media/Y4z9olnoVl5QI/giphy.gif" class="gif">
+    <h1>Will you be my Valentine, Jaana? 💕</h1>
+
+    <div class="buttons">
+        <button id="yes">Yes 💖</button>
+        <button id="no">No</button>
+    </div>
+</div>
+
+<!-- FINAL -->
+<div class="container final" id="final">
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" class="gif">
+    <p>
+        I already knew your heart 💗  
+        You make my world softer, prettier, and warmer.  
+        Happy Valentine’s, my favorite person 🎀
+    </p>
+    <button class="screenshot-btn" onclick="alert('Screenshot time 📸💞')">
+        Send me a screenshot
+    </button>
+</div>
+
+<script>
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+const proposal=document.getElementById("proposal");
+const final=document.getElementById("final");
+
+/* NO button dodge */
+const phrases=["Nope 🤭","Try again 💕","Almost 😌","Wrong choice 🎀"];
+let scale=1;
+
+function dodge(){
+    const parent=document.querySelector('.container').getBoundingClientRect(); // Changed to .container so it moves within the whole card, outside the buttons box
+    const btn=noBtn.getBoundingClientRect();
+    noBtn.style.left=Math.random()*(parent.width-btn.width)+"px";
+    noBtn.style.top=Math.random()*(parent.height-btn.height)+"px";
+    noBtn.textContent=phrases[Math.floor(Math.random()*phrases.length)];
+    scale=Math.min(scale+.08,1.6);
+    yesBtn.style.transform=`scale(${scale})`;
+}
+
+noBtn.addEventListener("mouseenter",dodge);
+noBtn.addEventListener("touchstart",dodge);
+
+/* CONFETTI */
+function confetti(){
+    for(let i=0;i<120;i++){
+        const c=document.createElement("div");
+        c.textContent=Math.random()>.5?"💖":"✨";
+        c.style.position="fixed";
+        c.style.left=Math.random()*100+"vw";
+        c.style.top="-10px";
+        c.style.fontSize="18px";
+        c.style.animation=`fall ${2+Math.random()*2}s linear`;
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),4000);
+    }
+}
+
+const style=document.createElement("style");
+style.textContent=`@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}`;
+document.head.appendChild(style);
+
+/* YES click */
+yesBtn.addEventListener("click",()=>{
+    proposal.style.display="none";
+    final.style.display="block";
+    confetti();
+});
+
+/* MUSIC LOGIC */
+const music=document.getElementById("bgMusic");
+const toggle=document.getElementById("musicToggle");
+let playing=false;
+
+// start music after first interaction
+document.body.addEventListener("click",()=>{
+    if(!playing){
+        music.volume=0.4;
+        music.play();
+        playing=true;
+    }
+},{once:true});
+
+// toggle
+toggle.addEventListener("click",(e)=>{
+    e.stopPropagation();
+    if(music.paused){
+        music.play();
+        toggle.textContent="🎵";
+    }else{
+        music.pause();
+        toggle.textContent="🔇";
+    }
+});
+</script>
+
+</body>
+</html>
